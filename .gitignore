@@ -4,3 +4,10 @@ local.properties
 **/build/
 *.iml
 .DS_Store
+
+# Python development artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.apk
