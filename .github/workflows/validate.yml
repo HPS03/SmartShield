@@ -28,8 +28,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Locate Android SDK
+        shell: bash
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          manager=$(find "$sdk/cmdline-tools" -path '*/bin/sdkmanager' | sort -V | tail -1)
+          test -x "$manager"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          "$manager" --sdk_root="$sdk" "platforms;android-36" "build-tools;36.0.0"
       - working-directory: MyApplication
         run: ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest
       - uses: actions/upload-artifact@v4
@@ -37,4 +43,3 @@ jobs:
           name: smartshield-debug-apk
           path: MyApplication/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
