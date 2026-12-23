@@ -76,7 +76,8 @@ The repository includes the UCI SMS Spam Collection (see `readme` for attributio
 - [x] Single Android source layout with integrated model assets.
 - [x] Local Python and JVM inference smoke tests and cross-language parity checks.
 - [x] Manual analysis interface and opt-in SMS notification implementation.
-- [ ] Android Gradle build and on-device permissions, UI and notification verification.
+- [x] Android Gradle debug build and unit tests passed in [GitHub Actions](https://github.com/HPS03/SmartShield/actions/runs/51415620655); a debug APK is available in the run artifacts.
+- [ ] On-device permissions, UI, SMS reception and notification verification.
 - [ ] Independent held-out evaluation with deduplication; confirm exact equivalence to the original snnTorch inference on a larger corpus.
 
 The risk labels are heuristic and spike counts are not calibrated probabilities. **LOWER RISK does not mean safe.** Never share OTPs, click unexpected links or make payments solely on the basis of a prediction.
